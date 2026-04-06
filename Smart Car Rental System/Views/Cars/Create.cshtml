@@ -1,0 +1,84 @@
+﻿@model SmartCarRental.Domain.DomainModels.Car
+@using SmartCarRental.Domain.Enums
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Create Car";
+}
+
+<h1>Create Car</h1>
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="Brand"></label>
+        <input asp-for="Brand" class="form-control" />
+        <span asp-validation-for="Brand" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Model"></label>
+        <input asp-for="Model" class="form-control" />
+        <span asp-validation-for="Model" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Year"></label>
+        <input asp-for="Year" class="form-control" />
+        <span asp-validation-for="Year" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="PricePerDay"></label>
+        <input asp-for="PricePerDay" class="form-control" />
+        <span asp-validation-for="PricePerDay" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="FuelType"></label>
+        <select asp-for="FuelType" asp-items="Html.GetEnumSelectList<FuelType>()" class="form-control"></select>
+        <span asp-validation-for="FuelType" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="TransmissionType"></label>
+        <select asp-for="TransmissionType" asp-items="Html.GetEnumSelectList<TransmissionType>()" class="form-control"></select>
+        <span asp-validation-for="TransmissionType" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Seats"></label>
+        <input asp-for="Seats" class="form-control" />
+        <span asp-validation-for="Seats" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="VehicleCategory"></label>
+        <select asp-for="VehicleCategory" asp-items="Html.GetEnumSelectList<VehicleCategory>()" class="form-control"></select>
+        <span asp-validation-for="VehicleCategory" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="ImageUrl"></label>
+        <input asp-for="ImageUrl" class="form-control" />
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="LocationId"></label>
+        <select asp-for="LocationId" class="form-control"
+                asp-items='new SelectList(ViewBag.Locations, "Id", "Name")'>
+            <option value="">Select location</option>
+        </select>
+        <span asp-validation-for="LocationId" class="text-danger"></span>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,53 @@
+﻿@model IEnumerable<SmartCarRental.Domain.DomainModels.Rental>
+
+@{
+    ViewData["Title"] = "My Rentals";
+}
+
+<h1>My Rentals</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Car</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Return Date</th>
+            <th>Base Price</th>
+            <th>Extra Charge</th>
+            <th>Total Paid</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var extraCharge = item.ReturnRecord?.ExtraCharge ?? 0;
+            var totalPaid = item.TotalPrice + extraCharge;
+
+            <tr>
+                <td>@item.Car?.Brand @item.Car?.Model</td>
+                <td>@item.RentStartDate.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@item.RentEndDate.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>
+                    @(item.ReturnRecord != null
+                                    ? item.ReturnRecord.ReturnDate.ToString("dd.MM.yyyy HH:mm")
+                                    : "Not returned yet")
+            </td>
+            <td>@item.TotalPrice.ToString("0.00")</td>
+            <td>@extraCharge.ToString("0.00")</td>
+            <td>@totalPaid.ToString("0.00")</td>
+            <td>@item.Status</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+                @if (item.Status.ToString() == "Active")
+                    {
+                        <span> | </span>
+                        <a asp-action="ReturnCar" asp-route-id="@item.Id">Return</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

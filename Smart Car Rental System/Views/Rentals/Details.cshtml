@@ -1,0 +1,23 @@
+﻿@model SmartCarRental.Domain.DomainModels.Rental
+
+@{
+    ViewData["Title"] = "Rental Details";
+}
+
+<h1>Rental Details</h1>
+
+<div>
+    <p><strong>Car:</strong> @Model.Car?.Brand @Model.Car?.Model</p>
+    <p><strong>Start Date:</strong> @Model.RentStartDate</p>
+    <p><strong>End Date:</strong> @Model.RentEndDate</p>
+    <p><strong>Total Price:</strong> @Model.TotalPrice</p>
+    <p><strong>Status:</strong> @Model.Status</p>
+    @if (Model.ReturnRecord != null)
+    {
+        <p><strong>Return Date:</strong> @Model.ReturnRecord.ReturnDate</p>
+        <p><strong>Extra Charge:</strong> @Model.ReturnRecord.ExtraCharge</p>
+        <p><strong>Notes:</strong> @Model.ReturnRecord.Notes</p>
+    }
+</div>
+
+<a asp-action="Index">Back to List</a>

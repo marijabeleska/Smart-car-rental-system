@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Smart Car Rental System</h1>
+    <p>Welcome to the Smart Car Rental application.</p>
+
+    <div class="mt-4">
+        <a asp-controller="Cars" asp-action="Index" class="btn btn-primary m-2">View Cars</a>
+        <a asp-controller="Cars" asp-action="Create" class="btn btn-success m-2">Add Car</a>
+        <a asp-controller="Locations" asp-action="Index" class="btn btn-primary m-2">View Locations</a>
+        <a asp-controller="Locations" asp-action="Create" class="btn btn-success m-2">Add Location</a>
+        <a asp-controller="Rentals" asp-action="Index" class="btn btn-warning m-2">My Rentals</a>
+    </div>
+</div>

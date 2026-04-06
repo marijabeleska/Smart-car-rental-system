@@ -1,0 +1,42 @@
+﻿@model IEnumerable<SmartCarRental.Domain.DomainModels.Car>
+
+@{
+    ViewData["Title"] = "Cars";
+}
+
+<h1 class="mb-4">Cars</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New Car</a>
+</p>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://via.placeholder.com/400x250?text=No+Image" : item.ImageUrl)"
+                     class="card-img-top"
+                     alt="@item.Brand @item.Model"
+                     style="height: 250px; object-fit: cover;" />
+
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">@item.Brand @item.Model</h5>
+                    <p class="card-text mb-1"><strong>Year:</strong> @item.Year</p>
+                    <p class="card-text mb-1"><strong>Price Per Day:</strong> @item.PricePerDay.ToString("0.00")</p>
+                    <p class="card-text mb-1"><strong>Seats:</strong> @item.Seats</p>
+                    <p class="card-text mb-1"><strong>Fuel Type:</strong> @item.FuelType</p>
+                    <p class="card-text mb-1"><strong>Transmission:</strong> @item.TransmissionType</p>
+                    <p class="card-text mb-3"><strong>Category:</strong> @item.VehicleCategory</p>
+
+                    <div class="mt-auto">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Details</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-secondary btn-sm">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">Delete</a>
+                        <a asp-action="RentCar" asp-route-id="@item.Id" class="btn btn-primary btn-sm mt-2 w-100">Check Dates / Rent</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

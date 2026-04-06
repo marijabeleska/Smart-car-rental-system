@@ -1,0 +1,20 @@
+﻿@model SmartCarRental.Domain.DomainModels.Car
+
+@{
+    ViewData["Title"] = "Car Details";
+}
+
+<h1>Car Details</h1>
+
+<div>
+    <p><strong>Brand:</strong> @Model.Brand</p>
+    <p><strong>Model:</strong> @Model.Model</p>
+    <p><strong>Year:</strong> @Model.Year</p>
+    <p><strong>Price Per Day:</strong> @Model.PricePerDay</p>
+    <p><strong>Seats:</strong> @Model.Seats</p>
+    <p><strong>Available:</strong> @Model.IsAvailable</p>
+    <p><strong>Image URL:</strong> @Model.ImageUrl</p>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id">Edit</a> |
+<a asp-action="Index">Back to List</a>

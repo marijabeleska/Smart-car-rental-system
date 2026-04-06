@@ -1,0 +1,21 @@
+﻿@model SmartCarRental.Domain.DomainModels.Car
+
+@{
+    ViewData["Title"] = "Delete Car";
+}
+
+<h1>Delete Car</h1>
+
+<h3>Are you sure you want to delete this car?</h3>
+
+<div>
+    <p><strong>@Model.Brand @Model.Model</strong></p>
+    <p>Year: @Model.Year</p>
+    <p>Price Per Day: @Model.PricePerDay</p>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
